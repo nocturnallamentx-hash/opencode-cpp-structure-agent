@@ -1,0 +1,13 @@
+# Source files (only dist goes to npm)
+src/**/*.ts
+!src/skills/**/*.md
+
+# Build artifacts
+tsconfig.json
+*.log
+
+# Dev
+coverage/
+.vscode/
+.idea/
+node_modules/

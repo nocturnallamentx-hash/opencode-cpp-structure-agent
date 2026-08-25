@@ -1,0 +1,50 @@
+{
+  "name": "opencode-cpp-structure-agent",
+  "version": "1.0.0",
+  "description": "Agente especialista em organiza\u00e7\u00e3o de estrutura de projetos C++ para OpenCode",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/skills",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "latest",
+    "glob": "^10.0.0",
+    "yaml": "^2.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.0.0"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "opencode-plugin",
+    "cpp",
+    "c++",
+    "project-structure",
+    "cmake",
+    "refactoring"
+  ],
+  "author": "Seu Nome <seu@email.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seuusuario/opencode-cpp-structure-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seuusuario/opencode-cpp-structure-agent/issues"
+  },
+  "homepage": "https://github.com/seuusuario/opencode-cpp-structure-agent#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
