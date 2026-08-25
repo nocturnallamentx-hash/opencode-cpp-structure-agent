@@ -1,34 +1,46 @@
-# 🏗️ C++ Structure Agent para OpenCode
+# C++ Project Structure Agent
 
-Plugin especialista em organização de estrutura de projetos C++ para o [OpenCode](https://opencode.ai).
+A specialized agent for analyzing, validating, and optimizing C++ project architectures within the OpenCode ecosystem.
 
-> **Publicado no NPM:** `opencode-cpp-structure-agent`
+> **Published on NPM:** `opencode-cpp-structure-agent`
 
-## ✨ Funcionalidades
+## Overview
 
-| Ferramenta | Descrição |
-|-----------|-----------|
-| `cpp_analyze_structure` | Analisa a estrutura completa do projeto e gera relatório com recomendações |
-| `cpp_generate_cmake` | Gera/Atualiza CMakeLists.txt automaticamente com targets e dependências |
-| `cpp_organize_includes` | Reorganiza diretivas `#include` eliminando duplicatas e ordenando corretamente |
-| `cpp_suggest_refactoring` | Sugere refatorações estruturais (namespaces, dependências, interfaces) |
-| `cpp_validate_structure` | Valida o projeto contra best practices C++ moderno |
+Enterprise-grade C++ project analysis and structural optimization tool designed for large-scale codebases and architectural excellence.
 
-## 🚀 Instalação no OpenCode
+## Features
 
-### Via NPM (recomendado)
+| Tool | Description |
+|------|-------------|
+| `cpp_analyze_structure` | Comprehensive project structure analysis with actionable recommendations |
+| `cpp_generate_cmake` | Automated CMakeLists.txt generation with complete build configuration |
+| `cpp_organize_includes` | Include directive optimization and deduplication |
+| `cpp_suggest_refactoring` | Structural refactoring recommendations (namespaces, dependencies, interfaces) |
+| `cpp_validate_structure` | Validation against modern C++ best practices and architectural standards |
 
-No terminal do OpenCode ou no diretório do seu projeto:
+## Requirements
+
+- **Node.js** >= 18
+- **NPM** >= 9
+- **OpenCode** >= 1.0
+
+## Installation
+
+### Via NPM (Recommended)
 
 ```bash
-# Instalação global no OpenCode
 npm install -g opencode-cpp-structure-agent
+```
 
-# Ou no diretório do projeto
+Or project-specific installation:
+
+```bash
 npm install opencode-cpp-structure-agent
 ```
 
-Depois configure o plugin no `~/.opencode/config.json`:
+## Configuration
+
+Configure in `~/.opencode/config.json` or `.opencode/config.json`:
 
 ```json
 {
@@ -38,87 +50,56 @@ Depois configure o plugin no `~/.opencode/config.json`:
 }
 ```
 
-Ou no `.opencode/config.json` do seu projeto:
+## Usage
 
-```json
-{
-  "plugins": [
-    "opencode-cpp-structure-agent"
-  ]
-}
-```
-
-Reinicie o OpenCode e o plugin estará ativo.
-
-## 📖 Uso
-
-Após instalação, as ferramentas estarão disponíveis automaticamente. Você pode invocá-las diretamente:
-
-### Analisar estrutura
+### Analyze Project Structure
 ```
 /cpp_analyze_structure path="." depth=5
 ```
 
-### Gerar CMakeLists.txt
+### Generate CMakeLists.txt
 ```
 /cpp_generate_cmake standard=20 testing=true
 ```
 
-### Organizar includes
+### Organize Includes
 ```
 /cpp_organize_includes path="src/" dry_run=false
 ```
 
-### Sugerir refatorações
+### Suggest Refactoring
 ```
 /cpp_suggest_refactoring focus=all
 ```
 
-### Validar estrutura
+### Validate Structure
 ```
 /cpp_validate_structure strict=true
 ```
 
-## 📦 Publicação no NPM (se quiser publicar você mesmo)
-
-### 1. Preparar
+## Development
 
 ```bash
-# Edite package.json e atualize:
-# - "name": "seu-nome-do-plugin" (ou deixe opencode-cpp-structure-agent)
-# - "author": "Seu Nome <email>"
-# - "repository": { "url": "seu-repo-git" }
-```
-
-### 2. Build
-
-```bash
+# Install dependencies
 npm install
+
+# Development mode (watch)
+npm run dev
+
+# Build
 npm run build
 ```
 
-### 3. Publicar
-
-```bash
-# Login no NPM (se ainda não estiver logado)
-npm login
-
-# Publicar
-npm publish --access public
-```
-
-> **Dica:** Se for a primeira publicação, use `npm publish --access public`. Se for atualização, use `npm version patch` (ou minor/major) antes do publish.
-
-## 🏛️ Arquitetura do Plugin
+## Architecture
 
 ```
 opencode-cpp-structure-agent/
-├── dist/                         # Código compilado (vai pro NPM)
+├── dist/                    # Compiled output
 │   ├── index.js
 │   ├── index.d.ts
 │   └── tools/
 ├── src/
-│   ├── index.ts                  # Entry point do plugin
+│   ├── index.ts             # Plugin entry point
 │   ├── tools/
 │   │   ├── analyze-structure.ts
 │   │   ├── generate-cmake.ts
@@ -126,45 +107,26 @@ opencode-cpp-structure-agent/
 │   │   ├── suggest-refactoring.ts
 │   │   └── validate-structure.ts
 │   └── skills/
-│       └── cpp-architect.md      # Skill do arquiteto C++
+│       └── cpp-architect.md # C++ Architect skill
 ├── package.json
 ├── tsconfig.json
 ├── .npmignore
 └── README.md
 ```
 
-## 🔧 Desenvolvimento
+## Contributing
 
-```bash
-# Instalar dependências
-npm install
+Contributions welcome. Priority areas:
+- Extended build system support (Meson, Bazel, xmake)
+- Cyclomatic complexity analysis
+- Code smell detection
+- clang-tidy/clang-format integration
+- Monorepo support
 
-# Modo desenvolvimento (watch)
-npm run dev
-
-# Build
-npm run build
-```
-
-## 📝 Requisitos
-
-- [OpenCode](https://opencode.ai) >= 1.0
-- Node.js >= 18
-- NPM >= 9
-
-## 🤝 Contribuição
-
-Contribuições são bem-vindas! Áreas de melhoria:
-- Suporte a outros build systems (Meson, Bazel, xmake)
-- Análise de complexidade ciclomática
-- Detecção de code smells
-- Integração com clang-tidy/clang-format
-- Suporte a monorepos
-
-## 📄 Licença
+## License
 
 MIT
 
 ---
 
-**Desenvolvido para a comunidade C++ brasileira** 🇧🇷
+For issues and feature requests, see [Issues](https://github.com/nocturnallamentx-hash/opencode-cpp-structure-agent/issues).
